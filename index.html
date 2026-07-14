@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Aniversário do Samuel 🦓</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ===== HUD (durante o jogo) ===== -->
+    <header id="hud">
+      <div id="progress-wrap" aria-label="progresso até a festa">
+        <div id="progress-bar"><div id="progress-fill"></div></div>
+        <span id="progress-label">Rumo à festa 🎉</span>
+      </div>
+      <div class="hud-box">
+        <span class="hud-label">Pontos</span>
+        <span id="score">0000</span>
+      </div>
+    </header>
+
+    <!-- ===== Área de jogo ===== -->
+    <main id="game-wrap">
+      <canvas id="game" aria-label="Jogo Zebra Run"></canvas>
+
+      <!-- Tela inicial -->
+      <section id="screen-start" class="screen">
+        <img class="header-logo" src="assets/letreiro-samuel.png" alt="Aniversário do Samuel">
+        <div class="wood-card">
+          <div class="wood-content">
+            <img class="card-character" src="assets/personagem-samuel.png" alt="Samuel explorador">
+            <p class="card-text">Ajude o Samuel a encontrar seu convite para a festa de <strong>1 aninho</strong> dele na savana 🦓🦁🌿🎉</p>
+          </div>
+        </div>
+        <button id="btn-start" class="img-btn"><img src="assets/btn-play.png" alt="Jogar"></button>
+        <div class="controls-hint">
+          <span class="mobile-only">toque nos botões para pular / abaixar</span>
+        </div>
+      </section>
+
+      <!-- Tela de game over -->
+      <section id="screen-gameover" class="screen hidden">
+        <img class="header-logo" src="assets/letreiro-samuel.png" alt="Aniversário do Samuel">
+        <div class="wood-card">
+          <div class="wood-content">
+            <img class="card-character" src="assets/personagem-samuel-tropecou.png" alt="Samuel tropeçou">
+            <p class="card-title">Ihhh, tropeçou! 🦓💥</p>
+            <p class="card-text">Não deixar essa oportunidade passar né? Tente novamente!!!</p>
+            <p id="final-score-line">Pontuação: <strong id="final-score">0</strong></p>
+          </div>
+        </div>
+        <button id="btn-retry" class="img-btn"><img src="assets/btn-jogar-novamente.png" alt="Jogar novamente"></button>
+      </section>
+
+      <!-- Tela de vitória / convite -->
+      <section id="screen-victory" class="screen hidden">
+        <img class="header-logo" src="assets/letreiro-samuel.png" alt="Aniversário do Samuel">
+        <div class="wood-card" id="invite-card">
+          <div class="wood-content">
+            <img class="card-character" src="assets/personagem-samuel.png" alt="Samuel explorador">
+            <p class="card-title">Você encontrou! 🦓🦁🌿🎉</p>
+            <p class="card-text">Esperamos você para comemorar o <strong>Aniversário de 1 Ano do Samuel</strong> em uma tarde cheia de alegria!</p>
+            <p class="invite-datetime">
+              <span class="dt-item">📅 <span id="invite-date">08/08</span></span>
+              <span class="sep">|</span>
+              <span class="dt-item">🕒 <span id="invite-time">15h00</span></span>
+            </p>
+            <p class="invite-address">📍 <span id="invite-address">R. Siqueira Campos, 2013</span></p>
+          </div>
+        </div>
+        <button id="btn-download" class="img-btn"><img src="assets/btn-baixar-convite.png" alt="Baixar convite"></button>
+        <button id="btn-again" class="img-btn secondary-btn"><img src="assets/btn-jogar-novamente.png" alt="Jogar de novo"></button>
+      </section>
+
+    </main>
+
+    <!-- ===== Controles touch (mobile) ===== -->
+    <div id="touch-controls">
+      <button id="btn-duck" class="touch-btn" aria-label="Abaixar">▼</button>
+      <button id="btn-jump" class="touch-btn" aria-label="Pular">▲</button>
+    </div>
+
+  </div>
+
+  <script src="js/palette.js"></script>
+  <script src="js/pixel.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/obstacles.js"></script>
+  <script src="js/invite.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

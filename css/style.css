@@ -1,0 +1,297 @@
+/* =========================================================
+   ZEBRA RUN — estilos
+   Telas de menu no estilo das ilustracoes fornecidas (fundo
+   de savana em "paper cut", placas de madeira com folhas).
+   O jogo em si (a corrida) usa canvas em pixel art, definido
+   nos arquivos JS.
+   ========================================================= */
+:root{
+  --ink:#231a12;
+  --ink-soft:#5c4a35;
+  --paper:#fbf3e3;
+  --wood-light:#c9822f;
+  --wood:#8a5322;
+  --wood-dark:#4a2a10;
+  --cream:#f7e9c9;
+  --shadow: 0 8px 24px rgba(0,0,0,.28);
+  font-size:16px;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  color:var(--ink);
+  overflow:hidden;
+  background:#000;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:none;
+}
+
+#app{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  height:100vh;
+  height:100dvh;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 0 40px rgba(0,0,0,.5);
+}
+
+/* ---------- HUD ---------- */
+#hud{
+  position:absolute;
+  top:0; left:0; right:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding:.7rem .9rem;
+  pointer-events:none;
+}
+.hud-box{
+  background:linear-gradient(180deg, var(--wood-light), var(--wood));
+  color:var(--cream);
+  border:2px solid var(--wood-dark);
+  border-radius:10px;
+  padding:.3rem .8rem;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1.1;
+  min-width:4.6rem;
+  box-shadow:var(--shadow);
+}
+.hud-label{font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; opacity:.8;}
+#score{font-size:1.1rem;}
+
+#progress-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.2rem;
+}
+#progress-bar{
+  width:100%;
+  max-width:420px;
+  height:.6rem;
+  background:rgba(74,42,16,.35);
+  border:2px solid var(--wood-dark);
+  border-radius:999px;
+  overflow:hidden;
+}
+#progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--wood-light), #e0a94a);
+  transition:width .15s linear;
+}
+#progress-label{
+  font-size:.65rem;
+  color:var(--cream);
+  background:var(--wood-dark);
+  padding:.05rem .5rem;
+  border-radius:999px;
+  font-weight:700;
+}
+
+/* ---------- Área de jogo (pixel art, ver JS) ---------- */
+#game-wrap{
+  position:relative;
+  flex:1;
+  width:100%;
+  overflow:hidden;
+  background:var(--paper);
+}
+#game{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  image-rendering:pixelated;
+}
+
+/* ---------- Telas de menu (ilustracao da savana) ---------- */
+.screen{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:0;
+  padding:1.2rem 1rem;
+  background-image:url('../assets/bg-savana.jpg');
+  background-size:cover;
+  background-position:20% top;
+  overflow-y:auto;
+}
+.screen.hidden{display:none;}
+
+/* letreiro "Aniversário do Samuel" no topo de cada tela */
+.header-logo{
+  width:min(80vw,340px);
+  margin-bottom:-14px;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));
+  animation:pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.045); }
+}
+
+/* placa de madeira com o conteudo de cada tela — a imagem nunca e
+   esticada (largura 100%, altura automática mantém a proporção
+   original); o texto fica centralizado por cima, dentro da área
+   lisa de madeira */
+.wood-card{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  margin:0 auto;
+  z-index:1;
+  padding:6px;
+  border-radius:28px;
+  background:linear-gradient(160deg,#9A5D10,#341F05);
+  box-shadow:var(--shadow);
+}
+.wood-content{
+  background:#9A5D10;
+  border-radius:22px;
+  padding:1.6rem 1.4rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:.3rem;
+  color:var(--cream);
+  overflow:hidden;
+}
+.card-character{
+  width:min(34vw,140px);
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));
+}
+.card-title{
+  margin:0;
+  font-size:1.15rem;
+  font-weight:800;
+  line-height:1.25;
+  color:var(--cream);
+  text-shadow:0 2px 3px rgba(0,0,0,.55);
+}
+.card-text{
+  margin:0;
+  font-size:1.05rem;
+  line-height:1.35;
+  color:var(--cream);
+  text-shadow:0 2px 3px rgba(0,0,0,.55);
+}
+.card-text strong{ color:#fff; }
+.invite-datetime{
+  margin:.2rem 0 0;
+  font-size:.92rem;
+  font-weight:800;
+  color:var(--cream);
+  text-shadow:0 2px 3px rgba(0,0,0,.55);
+}
+.invite-datetime .sep{ opacity:.6; margin:0 .3rem; }
+.invite-address{
+  margin:0;
+  font-size:.86rem;
+  font-weight:700;
+  color:var(--cream);
+  text-shadow:0 2px 3px rgba(0,0,0,.55);
+}
+#final-score-line{
+  margin:.2rem 0 0;
+  font-size:.75rem;
+  color:var(--cream);
+  opacity:.85;
+}
+
+/* botao principal — placa de madeira com texto ja desenhado na imagem,
+   sobreposto a base da placa acima (efeito "aba") */
+.img-btn{
+  border:none;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  margin-top:1rem;
+  width:min(56vw,230px);
+  z-index:3;
+  position:relative;
+  animation:pulse 1.7s ease-in-out infinite;
+}
+.img-btn img{
+  width:100%;
+  display:block;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));
+}
+.img-btn:active{
+  animation-play-state:paused;
+  transform:scale(.94);
+}
+.img-btn.secondary-btn{
+  margin-top:1.2rem;
+  width:min(46vw,190px);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .header-logo,.img-btn{ animation:none; }
+}
+
+.controls-hint{
+  margin-top:1rem;
+  font-size:.8rem;
+  color:var(--cream);
+  background:rgba(35,26,18,.5);
+  padding:.3rem .8rem;
+  border-radius:999px;
+}
+
+/* ---------- Controles de toque ---------- */
+#touch-controls{
+  position:absolute;
+  bottom:1rem;
+  right:1rem;
+  z-index:6;
+  display:flex;
+  flex-direction:row;
+  gap:.7rem;
+}
+.touch-btn{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  border:3px solid var(--wood-dark);
+  background:linear-gradient(180deg, var(--wood-light), var(--wood));
+  color:var(--cream);
+  font-size:1.5rem;
+  box-shadow:var(--shadow);
+}
+.touch-btn:active{background:var(--wood-dark);}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:380px){
+  .hud-box{min-width:3.6rem; padding:.25rem .6rem;}
+  #score{font-size:.95rem;}
+  .card-title{font-size:1.05rem;}
+  .card-text{font-size:.95rem;}
+}
+@media (max-height:680px){
+  .header-logo{width:min(58vw,240px);}
+}
