@@ -21,7 +21,7 @@
     btnStart: document.getElementById('btn-start'),
     btnRetry: document.getElementById('btn-retry'),
     btnAgain: document.getElementById('btn-again'),
-    btnDownload: document.getElementById('btn-download'),
+    btnWhatsapp: document.getElementById('btn-whatsapp'),
     btnJump: document.getElementById('btn-jump'),
     btnDuck: document.getElementById('btn-duck'),
   };
@@ -241,8 +241,8 @@
   els.btnStart.addEventListener('click', startGame);
   els.btnRetry.addEventListener('click', startGame);
   els.btnAgain.addEventListener('click', startGame);
-  els.btnDownload.addEventListener('click', () => {
-    downloadInvite();
+  els.btnWhatsapp.addEventListener('click', () => {
+    shareInvite();
   });
 
   // ---------- Input: toque (mobile) ----------

@@ -8,10 +8,9 @@
    ========================================================= */
 class Background {
   constructor() {
-    this.offsets = { mountains: 0, clouds: 0, bushes: 0, ground: 0 };
+    this.offsets = { mountains: 0, clouds: 0, ground: 0 };
     this.mountains = this._gen(6, 260, 90);
     this.clouds = this._gen(5, 260, 40);
-    this.bushes = this._gen(10, 140, 20);
   }
 
   _rand(seed) {
@@ -30,69 +29,55 @@ class Background {
   update(dt, speed) {
     this.offsets.mountains += speed * 0.10 * dt;
     this.offsets.clouds += speed * 0.06 * dt;
-    this.offsets.bushes += speed * 0.5 * dt;
     this.offsets.ground += speed * dt;
   }
 
   draw(ctx, w, h) {
-    const ink = Palette.ink();
-    const paper = Palette.paper();
     const groundY = h * 0.78;
 
-    ctx.fillStyle = paper;
+    const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+    sky.addColorStop(0, Palette.skyTop());
+    sky.addColorStop(1, Palette.skyBottom());
+    ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, h);
 
-    this._drawClouds(ctx, w, ink);
-    this._drawMountains(ctx, w, groundY, ink);
-    this._drawBushes(ctx, w, groundY, ink);
-    this._drawGround(ctx, w, h, groundY, ink);
+    this._drawClouds(ctx, w, Palette.cloud());
+    this._drawMountains(ctx, w, groundY, Palette.mountain());
+    this._drawGround(ctx, w, h, groundY);
   }
 
-  _drawClouds(ctx, w, ink) {
+  _drawClouds(ctx, w, color) {
     ctx.save();
-    ctx.globalAlpha = 0.5;
+    ctx.globalAlpha = 0.85;
     const off = this.offsets.clouds;
     this.clouds.forEach(c => {
       let x = (c.x - off) % (w + 200);
       if (x < -100) x += w + 200;
       const s = c.s;
-      block(ctx, x, c.y, 24 * s, 8 * s, ink);
-      block(ctx, x + 8 * s, c.y - 6 * s, 14 * s, 8 * s, ink);
+      block(ctx, x, c.y, 24 * s, 8 * s, color);
+      block(ctx, x + 8 * s, c.y - 6 * s, 14 * s, 8 * s, color);
     });
     ctx.restore();
   }
 
-  _drawMountains(ctx, w, groundY, ink) {
+  _drawMountains(ctx, w, groundY, color) {
     ctx.save();
-    ctx.globalAlpha = 0.32;
+    ctx.globalAlpha = 0.55;
     const off = this.offsets.mountains;
     this.mountains.forEach(m => {
       let x = (m.x - off) % (w + 320);
       if (x < -260) x += w + 320;
       const s = m.s;
-      block(ctx, x, groundY - 30 * s, 100 * s, 30 * s, ink);
-      block(ctx, x + 20 * s, groundY - 55 * s, 60 * s, 25 * s, ink);
-      block(ctx, x + 36 * s, groundY - 75 * s, 28 * s, 20 * s, ink);
+      block(ctx, x, groundY - 30 * s, 100 * s, 30 * s, color);
+      block(ctx, x + 20 * s, groundY - 55 * s, 60 * s, 25 * s, color);
+      block(ctx, x + 36 * s, groundY - 75 * s, 28 * s, 20 * s, color);
     });
     ctx.restore();
   }
 
-  _drawBushes(ctx, w, groundY, ink) {
-    ctx.save();
-    ctx.globalAlpha = 0.55;
-    const off = this.offsets.bushes;
-    this.bushes.forEach(b => {
-      let x = (b.x - off) % (w + 160);
-      if (x < -80) x += w + 160;
-      const s = b.s;
-      block(ctx, x, groundY - 14 * s, 16 * s, 14 * s, ink);
-      block(ctx, x + 12 * s, groundY - 10 * s, 10 * s, 10 * s, ink);
-    });
-    ctx.restore();
-  }
-
-  _drawGround(ctx, w, h, groundY, ink) {
-    block(ctx, 0, groundY, w, 4, ink);
+  _drawGround(ctx, w, h, groundY) {
+    block(ctx, 0, groundY, w, h - groundY, Palette.ground());
+    block(ctx, 0, groundY, w, 4, Palette.groundLine());
   }
 
   reset() {

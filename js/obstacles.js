@@ -7,7 +7,7 @@
    "spawner" que decide quando e quais obstaculos surgem.
    ========================================================= */
 
-const GROUND_TYPES = ['bush', 'log', 'rock', 'mound'];
+const GROUND_TYPES = ['bush', 'log', 'rock', 'mound', 'lion'];
 const OBSTACLE_COLOR = '#c0271d';
 
 class Obstacle {
@@ -22,6 +22,7 @@ class Obstacle {
     else if (kind === 'log') { this.w = 70; this.h = 22; }
     else if (kind === 'rock') { this.w = 36; this.h = 34; }
     else if (kind === 'mound') { this.w = 26; this.h = 54; }
+    else if (kind === 'lion') { this.w = 52; this.h = 36; }
     else { this.w = 44; this.h = 26; }
 
     if (kind === 'vulture' || kind === 'eagle') {
@@ -57,6 +58,7 @@ class Obstacle {
       case 'log': this._drawLog(ctx, ink, paper); break;
       case 'rock': this._drawRock(ctx, ink); break;
       case 'mound': this._drawMound(ctx, ink, paper); break;
+      case 'lion': this._drawLion(ctx, ink, paper); break;
       case 'vulture':
       case 'eagle': this._drawFlyer(ctx, ink); break;
     }
@@ -92,6 +94,29 @@ class Obstacle {
     block(ctx, -this.w / 2 + 6, this.h - 48, this.w - 12, 14, ink);
     block(ctx, -3, this.h - 30, 6, 3, paper);
     block(ctx, -3, this.h - 16, 6, 3, paper);
+  }
+
+  _drawLion(ctx, ink, paper) {
+    const w = this.w, h = this.h;
+    // corpo agachado, baixo e comprido
+    block(ctx, -w / 2 + 4, h - 14, w - 14, 14, ink);
+    // pernas
+    block(ctx, -w / 2 + 8, h - 4, 7, 4, ink);
+    block(ctx, w / 2 - 20, h - 4, 7, 4, ink);
+    // cauda
+    block(ctx, -w / 2 - 8, h - 22, 8, 5, ink);
+    block(ctx, -w / 2 - 12, h - 28, 6, 6, ink);
+    // cabeca erguida
+    block(ctx, w / 2 - 22, h - 28, 18, 18, ink);
+    // juba em blocos ao redor da cabeca
+    block(ctx, w / 2 - 28, h - 32, 8, 8, ink);
+    block(ctx, w / 2 - 18, h - 36, 9, 8, ink);
+    block(ctx, w / 2 - 6, h - 32, 8, 10, ink);
+    block(ctx, w / 2 - 30, h - 22, 8, 8, ink);
+    block(ctx, w / 2 - 6, h - 20, 8, 8, ink);
+    // focinho e olho
+    block(ctx, w / 2 - 6, h - 20, 6, 6, ink);
+    block(ctx, w / 2 - 14, h - 22, 3, 3, paper);
   }
 
   _drawFlyer(ctx, ink) {

@@ -4,6 +4,8 @@
    quadrada sob os pes da zebra e confete quando bate um novo
    recorde ou a corrida e concluida.
    ========================================================= */
+const CONFETTI_COLORS = ['#e2574c', '#f2a93b', '#f5d547', '#6ea645', '#3f8f8a', '#f7f1e1'];
+
 class ParticleSystem {
   constructor() {
     this.particles = [];
@@ -34,7 +36,7 @@ class ParticleSystem {
         life: 1.2 + Math.random() * 0.6,
         age: 0,
         size: 4 + Math.random() * 4,
-        color: i % 2 === 0 ? 'ink' : 'paper'
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
       });
     }
   }
@@ -51,13 +53,12 @@ class ParticleSystem {
   }
 
   draw(ctx) {
-    const ink = Palette.ink();
-    const paper = Palette.paper();
+    const dustColor = Palette.groundLine();
     this.particles.forEach(p => {
       const t = 1 - p.age / p.life;
       ctx.save();
       ctx.globalAlpha = p.type === 'dust' ? t * 0.5 : t;
-      const color = p.type === 'dust' ? ink : (p.color === 'ink' ? ink : paper);
+      const color = p.type === 'dust' ? dustColor : p.color;
       block(ctx, p.x - p.size / 2, p.y - p.size / 2, p.size, p.size, color);
       ctx.restore();
     });
